@@ -3,6 +3,8 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { Music2, VolumeX } from "lucide-react";
 import { data as d } from "@/data/invitationData";
+import Wish from "./Wish";
+import "./birthday.css";
 import Gate from "@/components/Gate";
 import { Dodge, Quiz } from "@/components/Games";
 import { Album, Letter, Vouchers } from "@/components/Keepsakes";
@@ -27,13 +29,13 @@ export default function Story({ audioAvailable }: { audioAvailable: boolean }) {
     setStep((step + 1) % d.steps.length);
     window.scrollTo(0, 0);
   }
-  const Scene = [Gate, Dodge, Quiz, Album, Letter, Vouchers][step];
+  const Scene = [Gate, Dodge, Quiz, Album, Wish, Letter, Vouchers][step];
   return (
     <MotionConfig
       reducedMotion="user"
       transition={{ type: "spring", stiffness: 290, damping: 26 }}
     >
-      <main className="relative mx-auto min-h-screen max-w-[430px] overflow-clip">
+      <main className="birthday relative mx-auto min-h-screen max-w-[430px] overflow-clip">
         <header className="sticky top-0 z-20 flex items-center gap-4 px-6 py-4">
           <div className="flex flex-1 gap-1.5" aria-label={d.steps[step]}>
             {d.steps.map((label, i) => (
@@ -84,7 +86,7 @@ export default function Story({ audioAvailable }: { audioAvailable: boolean }) {
             key={step}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
+            exit={{ opacity: 0, y: -14, transition: { duration: 0.16 } }}
             aria-live="polite"
           >
             {step > 0 && <small>{d.steps[step]}</small>}

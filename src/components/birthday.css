@@ -1,0 +1,75 @@
+.birthday {
+  background-color:#fff8ec;
+  background-image:linear-gradient(#c4804e0d 1px,transparent 1px),linear-gradient(90deg,#c4804e0d 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.birthday header {background:#fff8ecdc}
+.birthday section {gap:clamp(13px,2svh,22px)}
+.birthday small {letter-spacing:.16em}
+.birthday .postTitle {font-size:clamp(43px,12.6vw,55px);line-height:1;letter-spacing:-.06em;font-weight:650}
+.postTitle em {position:relative;color:#c74b2d}
+.postTitle em:after {
+  content:"";position:absolute;inset:92% 0 auto;
+  height:13%;border-top:3px solid #f59b68;border-radius:50%;transform:rotate(-4deg)
+}
+.courier {width:100%;max-width:35svh;display:block;position:relative}
+.courier>span {display:block}
+.courier svg,.mascot svg {width:100%;filter:drop-shadow(0 6px 0 #ecc79c66)}
+.courier svg {animation:floatCat 3s ease-in-out infinite}
+.blink {transform-box:fill-box;transform-origin:center;animation:blinking 4s infinite}
+@keyframes blinking {0%,93%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+@keyframes floatCat {50%{transform:translateY(-5px) rotate(1.5deg)}}
+.meow {
+  position:absolute;right:-3%;top:2%;max-width:44%;padding:6px 11px;
+  background:white;color:#693a2a;border:2px solid;border-radius:18px 18px 18px 2px;
+  font-weight:800;font-size:13px;transform:rotate(9deg);box-shadow:1px 3px #d2ac8d69
+}
+.postmark {
+  display:flex;gap:7px;align-items:center;justify-content:center;
+  font-weight:750;color:#743d25;font-size:13px;transform:rotate(-2deg);
+  padding:5px 18px;background:#f6d79499;
+  clip-path:polygon(0 0,100% 2%,98% 24%,100% 42%,98% 71%,100% 100%,0 97%,2% 66%,0 39%,2% 22%)
+}
+.birthday .cta {background:#c34c2c;box-shadow:inset 0 2px #ffffff38,0 4px #913b26,0 8px 16px #a8512221}
+.birthday .cta:active {box-shadow:0 1px #913b26}
+.mascot {width:min(215px,27svh)}
+.mascot.mini {width:min(148px,19svh)}
+.birthday .reaction {background:#fffef8;padding:12px 16px;border-radius:18px;box-shadow:0 3px 0 #eddcca;color:#633e2e;font-weight:600}
+.birthday .answer {display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;font-size:14px}
+.answer span {border-radius:10px;background:#f8dfc9;color:var(--rust);padding:7px 11px}
+.answer[aria-pressed=true] {background:#f8d3c6}
+.birthday .answer[data-right=true] {background:#e0eacc}
+.answer[data-right=true] span {background:#537052;color:white}
+.birthday .stack:before {background:#ffb18b}
+.birthday .face {background:#fffdf9}
+.birthday article {position:relative;padding-top:38px;transform:rotate(-1deg)}
+.birthday article:before,.birthday .stack:after {
+  content:"";position:absolute;inset:-11px auto auto 32%;width:36%;height:28px;
+  background:repeating-linear-gradient(45deg,#e5b890a6 0 5px,#f2cca8ab 5px 10px);
+  transform:rotate(4deg);z-index:2;pointer-events:none;box-shadow:none;border-radius:0
+}
+.birthday .ticket {position:relative;min-height:112px;border:0;background:#ffe1cc;padding-inline:20px}
+.birthday .ticket:nth-child(5) {background:#e3ead8}
+.birthday .ticket:nth-child(6) {background:#ffe9b8}
+.birthday .ticket:before,.birthday .ticket:after {
+  content:"";position:absolute;background:#fff8ec;width:20px;height:20px;border-radius:50%;left:-10px
+}
+.birthday .ticket:after {left:auto;right:-10px}
+.birthday .ticket .disc {background:#fffaf1}
+.cake {width:min(100%,295px);position:relative;padding-top:90px;filter:drop-shadow(0 7px 0 #daaf8c55)}
+.candles {position:absolute;top:0;left:20%;width:60%;display:flex;z-index:1}
+.candles button {width:33%;height:114px;display:grid;justify-items:center;align-content:end;gap:7px}
+.candles button:disabled {cursor:default}
+.wax {width:19px;height:64px;background:repeating-linear-gradient(-35deg,#ef7151 0 8px,#fff1d3 8px 14px);border:3px solid #64362b;border-radius:5px}
+.candles button:nth-child(2) .wax {height:74px;background:repeating-linear-gradient(-35deg,#92b59e 0 8px,#fff1d3 8px 14px)}
+.flame {width:22px;height:28px;border-radius:100% 0 55% 52%;rotate:-36deg;background:#ffdd65;border:3px solid #eb682f;box-shadow:0 0 22px #ffad30;animation:flicker .6s alternate infinite}
+.smoke {width:10px;height:24px;border-left:3px solid #a38776;border-radius:50%}
+@keyframes flicker {to{rotate:-49deg;scale:.9}}
+@media(max-height:740px){
+  .birthday .postTitle {font-size:38px}
+  .birthday section {gap:12px}
+  .birthday .mini {width:92px}
+}
+@media(prefers-reduced-motion:reduce){
+  .birthday * {animation:none!important}
+}

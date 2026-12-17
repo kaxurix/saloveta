@@ -1,3 +1,4 @@
+import { Oyen } from "./Oyen";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, ArrowRight } from "lucide-react";
@@ -15,10 +16,10 @@ export function Dodge({ next }: Props) {
         initial={{ scale: 0.6, rotate: -20 }}
         animate={{ scale: 1, rotate: 0 }}
       >
-        <Heart size={96} fill="var(--coral)" stroke="var(--coral)" />
+        <div className="mascot"><Oyen mood={tries ? tries % 2 ? 2 : 1 : 0}/></div>
       </motion.div>
       <h1>{title}</h1>
-      <p>{hint}</p>
+      <p className="reaction">{tries ? d.dodge.reactions[(tries-1)%d.dodge.reactions.length] : hint}</p>
       <motion.button
         className="cta max-w-44"
         animate={{ scale: 1 + Math.min(tries, 6) * 0.06 }}
@@ -33,7 +34,7 @@ export function Dodge({ next }: Props) {
           style={{ translateX: "-50%" }}
           animate={{ left: x + "%", top: tries % 2 ? 96 : 0 }}
           onClick={() => {
-            move(x >= 50 ? 26 + Math.random() * 14 : 60 + Math.random() * 14);
+            move(x >= 50 ? 28 + Math.random() * 12 : 60 + Math.random() * 12);
             set(tries + 1);
           }}
         >
@@ -49,20 +50,22 @@ export function Quiz({ next }: Props) {
   const item = d.quiz[i];
   return (
     <>
-      <p>
+      <div className="mascot mini"><Oyen mood={choice === undefined ? 0 : choice === item.answer ? 1 : 2}/></div>
+      <p className="postmark">
         {d.quizLabel} {i + 1} / {d.quiz.length}
       </p>
       <h1 className="question">{item.q}</h1>
       <div key={i} className="grid gap-3 w-full">
         {item.options.map((option, j) => (
           <button
-            className="option"
+            className="option answer"
+            data-right={choice !== undefined && j === item.answer}
             key={option}
             disabled={choice !== undefined}
             aria-pressed={choice === j}
             onClick={() => pick(j)}
           >
-            {option}
+            <span aria-hidden="true">{String.fromCharCode(65+j)}</span>{option}
           </button>
         ))}
       </div>
@@ -72,7 +75,7 @@ export function Quiz({ next }: Props) {
             initial={{ y: 8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
           >
-            <p>{choice === item.answer ? item.hit : item.miss}</p>
+            <p className="reaction">{item.feedback[choice]}</p>
             <button
               className="cta mt-5"
               onClick={() => {

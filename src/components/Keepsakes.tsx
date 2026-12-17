@@ -8,6 +8,7 @@ import {
   Heart,
   Gift,
   RotateCcw,
+  Copy,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { data as d } from "@/data/invitationData";
@@ -110,6 +111,7 @@ export function Letter({ next }: Props) {
   );
 }
 export function Vouchers({ next }: Props) {
+  const [status, report] = useState("");
   const [codes, set] = useState<Record<string, string>>(() => {
     const saved: Record<string, string> = {};
     try {
@@ -120,7 +122,22 @@ export function Vouchers({ next }: Props) {
     } catch {}
     return saved;
   });
+  const claimed = d.vouchers.filter(v => codes[v.id]);
+  const invoice = [
+    d.invoice.intro,
+    ...claimed.map(v => v.title + " · " + codes[v.id]),
+    d.invoice.outro,
+  ].join("\n");
+  async function copyInvoice() {
+    try {
+      await navigator.clipboard.writeText(invoice);
+      report(d.invoice.copied);
+    } catch {
+      report(d.invoice.manual);
+    }
+  }
   function claim(id: string) {
+    report("");
     const code =
       id +
       "-" +
@@ -163,6 +180,17 @@ export function Vouchers({ next }: Props) {
           )}
         </motion.div>
       ))}
+      {claimed.length > 0 && (
+        <motion.button className="cta" onClick={copyInvoice}
+          initial={{scale:0.85}} animate={{scale:1}}>
+          <Copy size={17}/>{d.invoice.copy}
+        </motion.button>
+      )}
+      {status && <p role="status">{status}</p>}
+      {status === d.invoice.manual && (
+        <textarea aria-label={d.invoice.copy} className="paper w-full p-4" rows={6}
+          readOnly value={invoice} onFocus={event => event.target.select()}/>
+      )}
       <button className="signature py-3" onClick={next}>
         <RotateCcw size={16} />
         {d.restart}

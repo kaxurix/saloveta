@@ -1,6 +1,7 @@
+import { Oyen } from "./Oyen";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Headphones, Heart } from "lucide-react";
+import { ArrowRight, Headphones, PawPrint } from "lucide-react";
 import { data as d } from "@/data/invitationData";
 
 export function Envelope() {
@@ -100,41 +101,29 @@ export function Envelope() {
 export default function Gate({ next }: { next: () => void }) {
   const [i, set] = useState(0),
     g = d.gate;
+  const [pets, pet] = useState(0);
   const [prompt, action] = g.prompts[i];
   return (
     <>
-      <small>
-        <Heart size={14} fill="currentColor" />
-        {g.label}
-      </small>
-      <motion.div
-        key={i}
-        initial={{ rotate: 6, scale: 0.94 }}
-        animate={{ rotate: 0, scale: 1 }}
-        className="w-full"
-      >
-        <Envelope />
-      </motion.div>
-      <h1>
-        {g.greeting}
-        <em>{d.recipient}!</em>
-        <br />
-        {g.line}
+      <small>{g.label}</small>
+      <h1 className="postTitle">
+        {g.greeting}<em>{d.recipient}!</em>
+        <br/>{g.line}
       </h1>
-      <p className="max-w-[265px] min-h-12">{prompt}</p>
-      <button
-        className="cta"
-        onClick={() => (i === g.prompts.length - 1 ? next() : set(i + 1))}
-      >
-        {action}
-        <ArrowRight size={19} />
+      <button className="courier" aria-label={g.pet} onClick={() => pet(pets + 1)}>
+        <motion.span key={pets + "-" + i} initial={{scale:.9, rotate:-4}} animate={{scale:1, rotate:0}}>
+          <Oyen parcel mood={pets ? 1 : [0,2,1][i]} />
+          <span className="meow">{g.meows[pets % g.meows.length]}</span>
+        </motion.span>
+      </button>
+      <div className="postmark"><PawPrint size={15}/>{g.from}</div>
+      <motion.p className="max-w-[290px] min-h-12" key={i}
+        initial={{opacity:0,y:6}} animate={{opacity:1,y:0}}>{prompt}</motion.p>
+      <button className="cta" onClick={() => i === g.prompts.length - 1 ? next() : set(i + 1)}>
+        {action}<ArrowRight size={19} />
       </button>
       <div className="flex items-center gap-2 text-xs text-[#756056]">
-        <Headphones size={15} />
-        {g.hint}
-      </div>
-      <div className="signature">
-        {g.from} {d.sender} <Heart size={14} />
+        <Headphones size={15} />{g.hint}
       </div>
     </>
   );
