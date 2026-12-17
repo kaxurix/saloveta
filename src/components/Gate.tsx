@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Headphones, Heart } from "lucide-react";
 import { data as d } from "@/data/invitationData";
 
-function Envelope() {
+export function Envelope() {
   return (
     <div className="art" aria-hidden>
       <svg viewBox="0 0 360 260" fill="none">

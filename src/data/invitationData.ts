@@ -126,3 +126,46 @@ export const data = {
     { id: "KOPI", title: "Ngopi berdua", note: "Sudah termasuk teman curhat." },
   ],
 };
+
+export const profile = {
+  brand: "Saloveta",
+  title: "Saloveta — Ucapan & Undangan Digital Interaktif",
+  description: "Saloveta merangkai foto, musik, dan cerita kamu jadi ucapan atau undangan digital yang bisa dibuka dari satu tautan.",
+  menu: "Menu",
+  close: "Tutup menu",
+  intro: "Ucapan & undangan digital",
+  headline: "Satu tautan,",
+  accent: "sejuta rasa.",
+  lead: "Ubah foto, lagu, dan cerita kalian jadi ucapan atau undangan interaktif yang terasa personal.",
+  photos: [
+    { src: "/senja.webp", alt: "Dua tangan membentuk hati saat matahari terbenam", caption: "Untukmu" },
+    { src: "/buket.webp", alt: "Pengantin membawa buket bunga di bawah sinar sore", caption: "Hari kita" },
+  ],
+  demo: "Coba contoh ucapan",
+  order: "Mulai pesan",
+  about: "Tentang Saloveta",
+  aboutTitle: "Kecil di layar, lama di ingatan.",
+  services: [
+    { name: "Ucapan interaktif", text: "Buat yang ulang tahun, jadian, atau sekadar lagi kamu kangenin. Sisipkan kuis receh, foto berdua, dan voucher traktiran." },
+    { name: "Undangan digital", text: "Ajak orang terdekat merayakan hari spesialmu. Ceritakan rencana acara, pilihan warna, dan detail yang ingin kamu bagikan." },
+  ],
+  how: "Cara pesan",
+  steps: [
+    ["Ceritakan momennya", "Pilih layanan dan tulis ide singkatmu di bawah. Masih bingung mau mulai dari mana? Sebutkan saja acaranya."],
+    ["Sepakati detailnya", "Bahas konsep, biaya, dan jadwal dengan Saloveta. Setelah cocok, siapkan foto, pesan, dan lagu pilihanmu."],
+    ["Cek dulu, lalu bagikan", "Buka pratinjau di HP. Kalau semuanya sudah pas, kirim tautannya ke orang tersayang."],
+  ],
+  // Isi dengan nomor WhatsApp bisnis berformat internasional, tanpa tanda +.
+  whatsapp: "",
+  formTitle: "Mau bikin apa?",
+  serviceLabel: "Pilihan layanan",
+  noteLabel: "Ceritakan sedikit tentang acaramu",
+  example: "Misalnya, ulang tahun sahabat tanggal 12 Mei. Aku mau tema piknik dan kuis lucu.",
+  message: "Hai Saloveta, aku mau tanya biaya dan jadwal untuk",
+  send: "Lanjut ke WhatsApp",
+  copy: "Salin pesan",
+  copied: "Tersalin! Tempel pesannya di obrolan dengan Saloveta.",
+  manual: "Pilih teks di bawah dan salin secara manual.",
+  draft: "Siapkan pesan untuk Saloveta. Menyalin pesan belum mengirim pesanan.",
+  top: "Kembali ke atas",
+};

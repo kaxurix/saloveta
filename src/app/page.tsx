@@ -1,5 +1,11 @@
-import { redirect } from "next/navigation";
+import Profile from "@/components/Profile";
+import { profile } from "@/data/invitationData";
+
+export const metadata = {
+  title: profile.title,
+  description: profile.description,
+};
 
 export default function Home() {
-  redirect("/ucapan");
+  return <Profile />;
 }
