@@ -1011,3 +1011,24 @@
     transition: none;
   }
 }
+.featureArt {
+  position: relative;
+  overflow: hidden;
+  border-radius: 46% 46% 12px 12px;
+  rotate: 3deg;
+  box-shadow: 0 12px 24px #57221926;
+}
+.featureArt > div {
+  font-size: 12px;
+}
+.featureArt > div > div:first-of-type {
+  scale: 0.64;
+}
+.cover:not([data-design="0"], [data-design="1"], [data-design="2"])
+  > div
+  > div:first-of-type {
+  scale: 0.78;
+}
+.cover > span {
+  z-index: 2;
+}

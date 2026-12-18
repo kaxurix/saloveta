@@ -23,7 +23,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import Souvenir from "./Souvenir";
+import { Edition } from "./Edition";
 import {
   profile as p,
   designs,
@@ -178,7 +178,7 @@ function Share({ href }: { href: string }) {
 }
 
 function Cover({ index }: { index: number }) {
-  if (index >= 3) return <Souvenir slug={specials[index - 3].slug} />;
+  if (index >= 3) return <Edition item={specials[index - 3]} />;
   if (index === 0) return <Oyen parcel mood={1} />;
   if (index === 1)
     return (
@@ -212,7 +212,7 @@ function Cover({ index }: { index: number }) {
 
 function Spotlight() {
   const [slide, set] = useState(0);
-  const featured = [1, 3, 4, 5, 6];
+  const featured = [1, 3, 7, 4, 5];
   const index = featured[slide],
     item = designs[index];
   const art = specials[index - 3];
@@ -233,7 +233,7 @@ function Spotlight() {
             <LovePost />
           ) : (
             <div className={s.featureArt} style={{ backgroundColor: art.bg }}>
-              <Souvenir slug={art.slug} />
+              <Edition item={art} />
             </div>
           )}
         </motion.div>
@@ -258,6 +258,11 @@ function Spotlight() {
       </div>
     </div>
   );
+}
+
+function priority(index: number) {
+  const picks = [7, 4, 3, 9];
+  return picks.includes(index) ? picks.indexOf(index) : index + picks.length;
 }
 
 const favoritesKey = "saloveta:favorites";
@@ -295,6 +300,7 @@ function Collection({ pick }: { pick: (i: number) => void }) {
   }
   const visible = designs
     .map((item, i) => ({ ...item, i }))
+    .sort((a, b) => priority(a.i) - priority(b.i))
     .filter(
       ({ category, name, detail, href }) =>
         (!filter || filter === category) &&
@@ -497,7 +503,7 @@ export default function Profile() {
                 {p.explore} {designs.length} {p.designsLabel}
                 <ArrowRight size={19} />
               </a>
-              <Link href={designs[0].href}>
+              <Link href={designs[7].href}>
                 <Play size={15} fill="currentColor" />
                 {p.demo}
               </Link>

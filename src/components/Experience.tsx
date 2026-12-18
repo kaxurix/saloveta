@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState, useRef, type CSSProperties } from "react";
-import Link from "next/link";
+import { useEffect, useState, useRef } from "react";
+
 import Image from "next/image";
-import confetti from "canvas-confetti";
+
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  RotateCcw,
   ArrowUp,
   ArrowDown,
   ArrowLeft,
@@ -19,12 +18,12 @@ import {
 } from "lucide-react";
 import {
   data,
-  profile as p,
   play as t,
-  specials,
+  stories,
+  scenePhoto,
   type Special,
 } from "@/data/invitationData";
-import { Book } from "./Demos";
+
 import Souvenir from "./Souvenir";
 import s from "./Experience.module.css";
 
@@ -152,8 +151,17 @@ function Pulse({ finish }: GameProps) {
   }, [holding, complete]);
   return (
     <>
-      <div className={s.pulse} style={{ scale: 0.75 + progress / 360 }}>
-        <Souvenir slug="detak" />
+      <div className={s.pulse}>
+        <Image
+          src={scenePhoto("film")}
+          width={450}
+          height={450}
+          alt=""
+          style={{
+            filter: `grayscale(${100 - progress}%) blur(${(100 - progress) / 13}px)`,
+          }}
+        />
+        <b>{t.pulseNotes[Math.min(4, Math.floor(progress / 22))]}</b>
       </div>
       <progress max={100} value={progress} aria-label={t.filled} />
       <b>{Math.floor(progress)}%</b>
@@ -231,12 +239,12 @@ function Melody({ finish }: GameProps) {
   return (
     <>
       <div className={s.record} data-playing={playing}>
-        <Souvenir slug="piringan" />
+        <Image alt="" src={scenePhoto("stage")} width={130} height={130} />
       </div>
       <button disabled={playing} onClick={listen}>
         {t.listen}
       </button>
-      <div className={s.buttons}>
+      <div className={s.keys}>
         {t.tune.map((label, i) => (
           <button
             key={label}
@@ -263,7 +271,7 @@ function Melody({ finish }: GameProps) {
   );
 }
 
-function Activity({ item, finish }: GameProps & { item: Special }) {
+function Game({ item, finish }: GameProps & { item: Special }) {
   const [marks, set] = useState<number[]>([]);
   const [name, write] = useState("");
   const [position, visit] = useState(-1);
@@ -296,18 +304,51 @@ function Activity({ item, finish }: GameProps & { item: Special }) {
     case "botol":
       return (
         <>
-          <motion.button
-            key={n}
-            className={s.bottle}
-            aria-label={t.shake}
-            animate={{ rotate: n ? [0, -19, 19, -11, 9, 0] : 0 }}
-            onClick={() => (n === 2 ? finish() : set([...marks, n]))}
-          >
-            <Souvenir slug={slug} />
-          </motion.button>
-          <b>
-            {t.shake} · {n} / 3
-          </b>
+          <div className={s.post}>
+            <Image src={scenePhoto("sea")} alt="" width={600} height={340} />
+            {position < 0 ? (
+              <button
+                aria-label={t.shake}
+                onClick={() => {
+                  visit(0);
+                  set([0]);
+                }}
+              >
+                <Souvenir slug="botol" />
+              </button>
+            ) : (
+              <motion.blockquote
+                key={position}
+                initial={{ opacity: 0, y: 30, rotate: -5 }}
+                animate={{ opacity: 1, y: 0, rotate: 1 }}
+              >
+                <b>{t.bottles[position][0]}</b>
+                {t.bottles[position][1]}
+              </motion.blockquote>
+            )}
+          </div>
+          <div className={s.scrolls}>
+            {t.bottles.map(([day], i) => (
+              <button
+                key={day}
+                aria-label={t.paper + " " + (i + 1)}
+                aria-pressed={marks.includes(i)}
+                onClick={() => {
+                  visit(i);
+                  if (!marks.includes(i)) set([...marks, i]);
+                }}
+              >
+                {i + 1}
+              </button>
+            ))}
+          </div>
+          {n === t.bottles.length ? (
+            end
+          ) : (
+            <b>
+              {n} / {t.bottles.length}
+            </b>
+          )}
         </>
       );
     case "bulan":
@@ -355,6 +396,11 @@ function Activity({ item, finish }: GameProps & { item: Special }) {
       return (
         <>
           {art}
+          {slug === "buket" && n > 0 && (
+            <p aria-live="polite">
+              {t.blossoms[marks[n - 1]]} · {t.reasons[marks[n - 1]]}
+            </p>
+          )}
           <div className={s.palette}>
             {options.map((label, i) => (
               <button
@@ -420,25 +466,27 @@ function Activity({ item, finish }: GameProps & { item: Special }) {
           <div className={s.photos}>
             {n === 0
               ? art
-              : data.memories.slice(0, n).map((photo, i) => (
+              : stories.kamera.images.slice(0, n).map((img, i) => (
                   <motion.figure
-                    key={photo.src}
+                    key={img}
                     initial={{ y: -30, opacity: 0 }}
                     animate={{ y: i * 6, rotate: [-7, 6, -2][i], opacity: 1 }}
                   >
                     <Image
                       width={360}
                       height={360}
-                      alt={photo.title}
-                      src={photo.src}
+                      alt=""
+                      src={scenePhoto(img)}
                     />
-                    <figcaption>{photo.title}</figcaption>
+                    <figcaption>
+                      {stories.kamera.notes[i].split("|")[0]}
+                    </figcaption>
                   </motion.figure>
                 ))}
           </div>
-          {n < data.memories.length ? (
+          {n < stories.kamera.images.length ? (
             <button onClick={() => set([...marks, n])}>
-              {t.develop} · {n + 1} / {data.memories.length}
+              {t.develop} · {n + 1} / {stories.kamera.images.length}
             </button>
           ) : (
             end
@@ -518,86 +566,12 @@ function Activity({ item, finish }: GameProps & { item: Special }) {
   }
 }
 
-export default function Experience({ item }: { item: Special }) {
-  const [result, set] = useState<string | null>(null);
-  const handmade = item.slug === "kue" || item.slug === "buket";
-  const next =
-    specials[
-      (specials.findIndex((entry) => entry.slug === item.slug) + 1) %
-        specials.length
-    ];
-  const theme = { "--tone": item.tone, "--scene": item.bg } as CSSProperties;
-  function finish(message = "") {
-    set(message);
-    window.scrollTo(0, 0);
-    confetti({
-      particleCount: 68,
-      spread: 85,
-      origin: { y: 0.68 },
-      disableForReducedMotion: true,
-    });
-  }
+export function Activity({ item, finish }: GameProps & { item: Special }) {
   return (
-    <div style={theme} data-story={item.slug} className={s.scene}>
-      <Book
-        theme={s.book}
-        silentStart={item.slug === "piringan"}
-        start={t.start}
-        cover={
-          <>
-            <small>{p.filters[item.category]}</small>
-            <h1>{item.name}</h1>
-            <div className={s.poster}>
-              <Souvenir slug={item.slug} />
-            </div>
-            <p>{item.detail}</p>
-          </>
-        }
-      >
-        {result === null ? (
-          <div className={s.stage}>
-            <h1>{item.name}</h1>
-            <p>{item.action}</p>
-            <Activity item={item} finish={finish} />
-          </div>
-        ) : (
-          <>
-            <motion.article
-              className={s.note}
-              initial={{ scale: 0.86, rotate: 4 }}
-              animate={{ scale: 1, rotate: -1 }}
-            >
-              {handmade ? (
-                <div className={s.keepsake}>
-                  <Souvenir
-                    slug={item.slug}
-                    marks={result.split(",").map(Number)}
-                  />
-                </div>
-              ) : (
-                <Heart fill="currentColor" />
-              )}
-              <h1>{item.title}</h1>
-              {result && !handmade && <b>{result}</b>}
-              <p>{item.letter}</p>
-              <em>{t.letter}</em>
-            </motion.article>
-            <div className={s.buttons}>
-              <button onClick={() => set(null)}>
-                <RotateCcw size={16} />
-                {t.repeat}
-              </button>
-              <Link href={"/demo/" + next.slug}>
-                {t.onward}
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-            <Link className={s.order} href={"/?desain=" + item.slug + "#pesan"}>
-              {p.pick}
-            </Link>
-          </>
-        )}
-      </Book>
+    <div className={s.stage}>
+      <h2>{item.name}</h2>
+      <p>{item.action}</p>
+      <Game item={item} finish={finish} />
     </div>
   );
 }

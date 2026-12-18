@@ -4,6 +4,8 @@ import {
   profile as p,
   play as t,
   specials,
+  journey as j,
+  stories,
   designs,
 } from "../src/data/invitationData.ts";
 
@@ -51,6 +53,12 @@ try {
     assert.equal(new URL(og).pathname, "/previews/" + item.slug + ".jpg");
     await page.getByRole("heading", { name: item.name }).waitFor();
     await tap(t.start);
+    const story = stories[item.slug];
+    await page.getByText(story.headline).waitFor();
+    for (let i = 0; i < 3; i++) {
+      await page.getByText(story.notes[i].split("|")[1]).waitFor();
+      await page.getByText(i === 2 ? j.play : j.next, { exact: true }).click();
+    }
     await page.getByText(item.action).waitFor();
     await page.waitForTimeout(380);
     await page.screenshot({
@@ -64,7 +72,9 @@ try {
     );
     switch (item.slug) {
       case "botol":
-        for (let i = 0; i < 3; i++) await tap(t.shake);
+        await tap(t.shake);
+        for (let i = 2; i <= 6; i++) await tap(t.paper + " " + i);
+        await tap(t.finish);
         break;
       case "buket":
         for (const name of t.blossoms.slice(0, 3)) await tap(name);
@@ -140,6 +150,19 @@ try {
       await button(t.hold).click({ delay: 2600 });
       await tap(t.finish);
     }
+    await tap(j.choose);
+    await tap(story.plans[1]);
+    await tap(j.days[0]);
+    await tap(j.claim);
+    const download = page.waitForEvent("download");
+    await tap(j.download);
+    const ticket = await download;
+    assert.equal(
+      ticket.suggestedFilename(),
+      p.brand + "-" + item.slug + ".png",
+    );
+    assert.equal(await ticket.failure(), null);
+    await ticket.saveAs(".next/ticket-" + item.slug + ".png");
     await page.getByRole("link", { name: p.pick }).click();
     await page
       .locator("#pesan")

@@ -84,7 +84,7 @@ try {
     );
     await page.getByLabel(p.top).click();
     await link(p.demo);
-    await page.waitForURL("**/ucapan");
+    await page.waitForURL("**/demo/piringan");
     await link(p.collection);
     await page.waitForURL("**/#koleksi");
     await page.goto(new URL(designs[1].href, origin).href);

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { profile, specials } from "@/data/invitationData";
-import Experience from "@/components/Experience";
+import Storybook from "@/components/Storybook";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -33,5 +33,5 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Page(props: Props) {
   const item = await resolveDemo(props);
-  return <Experience key={item.slug} item={item} />;
+  return <Storybook key={item.slug} item={item} />;
 }
