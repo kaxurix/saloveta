@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Music2, VolumeX } from "lucide-react";
-import { data as d } from "@/data/invitationData";
+import Link from "next/link";
+import { ArrowLeft, Music2, VolumeX } from "lucide-react";
+import { data as d, profile } from "@/data/invitationData";
 import Wish from "./Wish";
 import "./birthday.css";
 import Gate from "@/components/Gate";
@@ -37,6 +38,13 @@ export default function Story({ audioAvailable }: { audioAvailable: boolean }) {
     >
       <main className="birthday relative mx-auto min-h-screen max-w-[430px] overflow-clip">
         <header className="sticky top-0 z-20 flex items-center gap-4 px-6 py-4">
+          <Link
+            href="/#koleksi"
+            aria-label={profile.collection}
+            className="flex h-11 items-center"
+          >
+            <ArrowLeft size={19} />
+          </Link>
           <div className="flex flex-1 gap-1.5" aria-label={d.steps[step]}>
             {d.steps.map((label, i) => (
               <span

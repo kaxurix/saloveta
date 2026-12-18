@@ -1,9 +1,5 @@
 const recipient = "Nara";
 const sender = "Raka";
-const photo = (id: string) =>
-  "https://images.unsplash.com/photo-" +
-  id +
-  "?auto=format&fit=crop&w=800&h=800&q=85";
 
 export const data = {
   recipient,
@@ -84,17 +80,17 @@ export const data = {
   },
   memories: [
     {
-      src: photo("1509042239860-f550ce710b93"),
+      src: "/kopi.webp",
       title: "Kopi pertama kita",
       note: "Kata baristanya, “Kak, namanya siapa?” Aku malah jawab nama kamu. Padahal kamu belum datang.",
     },
     {
-      src: photo("1476514525535-07fb3b4ae5f1"),
+      src: "/jalan.webp",
       title: "Jalan jauh berdua",
       note: "Waktu itu aku sengaja pilih jalan yang lebih panjang. Rasanya masih terlalu pagi buat pulang.",
     },
     {
-      src: photo("1473116763249-2faaef81ccda"),
+      src: "/langit.webp",
       title: "Menunggu senja",
       note: "Di galeri ada 18 foto langit dan 46 foto kamu lagi motret langit. Kelihatan ya, siapa yang paling aku suka?",
     },
@@ -148,12 +144,30 @@ export const profile = {
   intro: "Ucapan & undangan digital",
   headline: "Satu tautan,",
   accent: "sejuta rasa.",
-  lead: "Ubah foto, lagu, dan cerita kalian jadi ucapan atau undangan interaktif yang terasa personal.",
+  lead: "Jadikan foto, lagu, dan cerita kalian hadiah digital yang bisa dibuka, dimainkan, dan dikenang.",
   photos: [
     { src: "/senja.webp", alt: "Dua tangan membentuk hati saat matahari terbenam", caption: "Untukmu" },
     { src: "/buket.webp", alt: "Pengantin membawa buket bunga di bawah sinar sore", caption: "Hari kita" },
   ],
-  demo: "Coba contoh ucapan",
+  demo: "Coba demo",
+  explore: "Lihat koleksi",
+  collection: "Koleksi",
+  collectionTitle: "Pilih momenmu",
+  preview: "Buka demo",
+  share: "Salin link demo",
+  shared: "Link tersalin",
+  pick: "Pilih desain ini",
+  picked: "Desain pilihan",
+  remove: "Hapus pilihan",
+  hint: "Buka aku!",
+  salutation: "Untukmu,",
+  filters: ["Semua", "Ulang tahun", "Anniversary", "Pernikahan"],
+  faq: "Tanya jawab",
+  questions: [
+    ["Apa saja yang bisa aku ubah?", "Nama, isi surat, foto, dan lagu bisa kamu pilih sendiri. Kalau ada ide permainan atau tema khusus, ceritakan saat memesan supaya kami bisa cek dulu."],
+    ["Berapa biaya dan lama pembuatannya?", "Biaya dan waktu pengerjaan mengikuti desain, fitur, dan tanggal yang kamu butuhkan. Sebutkan tenggatnya di pesan agar kami bisa memastikan jadwal dan memberi penawaran."],
+    ["Bagaimana cara mengirim hadiahnya?", "Setelah kamu menyetujui pratinjau, bagikan tautannya lewat chat. Penerima cukup membuka tautan di browser HP tanpa memasang aplikasi."],
+  ],
   order: "Mulai pesan",
   about: "Tentang Saloveta",
   aboutTitle: "Kecil di layar, lama di ingatan.",
@@ -163,12 +177,12 @@ export const profile = {
   ],
   how: "Cara pesan",
   steps: [
-    ["Ceritakan momennya", "Pilih layanan dan tulis ide singkatmu di bawah. Masih bingung mau mulai dari mana? Sebutkan saja acaranya."],
+    ["Ceritakan momennya", "Pilih desain dan tulis ide singkatmu di formulir. Masih bingung mau mulai dari mana? Sebutkan saja acaranya."],
     ["Sepakati detailnya", "Bahas konsep, biaya, dan jadwal dengan Saloveta. Setelah cocok, siapkan foto, pesan, dan lagu pilihanmu."],
     ["Cek dulu, lalu bagikan", "Buka pratinjau di HP. Kalau semuanya sudah pas, kirim tautannya ke orang tersayang."],
   ],
   // Isi dengan nomor WhatsApp bisnis berformat internasional, tanpa tanda +.
-  whatsapp: "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "",
   formTitle: "Mau bikin apa?",
   serviceLabel: "Pilihan layanan",
   noteLabel: "Ceritakan sedikit tentang acaramu",
@@ -180,4 +194,50 @@ export const profile = {
   manual: "Pilih teks di bawah dan salin secara manual.",
   draft: "Siapkan pesan untuk Saloveta. Menyalin pesan belum mengirim pesanan.",
   top: "Kembali ke atas",
+};
+
+export const designs = [
+  {
+    name: "Paket dari Oyen", href: "/ucapan", service: 0,
+    detail: "Elus Oyen, jawab kuis, lalu tiup lilin untuk membuka hadiah.",
+  },
+  {
+    name: "Album Kita", href: "/anniversary", service: 0,
+    detail: "Balik tiap foto dan temukan surat kecil di akhir album.",
+  },
+  {
+    name: "Janji Senja", href: "/undangan", service: 1,
+    detail: "Buka undangan, lihat jadwal akad dan resepsi, lalu coba RSVP.",
+  },
+];
+
+export const album = {
+  title: "Setahun bersama",
+  caption: "Nara & Raka",
+  intro: "Ada tiga foto yang selalu bikin aku ingin mengulang hari itu.",
+  open: "Buka album",
+  flip: "Ketuk foto untuk membaca ceritanya",
+  back: "Sebelumnya",
+  read: "Buka surat",
+  letter: "Untuk Nara,",
+  body: "Satu tahun, tiga foto, dan entah berapa kali kita salah jalan. Aku paling suka bagian ketika kita malah tertawa, lalu berhenti untuk beli es krim. Kalau boleh memilih lagi, aku masih mau tersesat sama kamu.",
+  sign: "Selalu, Raka",
+  replay: "Lihat lagi",
+};
+
+export const wedding = {
+  title: "Alya & Bima",
+  intro: "Undangan pernikahan",
+  date: "Minggu, 12 Desember 2027",
+  venue: "Taman Melati, Bandung",
+  open: "Buka undangan",
+  welcome: "Kami mengundangmu untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.",
+  events: [["Akad nikah", "09.00 WIB"], ["Resepsi", "11.00 – 14.00 WIB"]],
+  rsvp: "Konfirmasi kehadiran",
+  guest: "Nama tamu",
+  answers: ["Hadir", "Berhalangan"],
+  confirm: "Coba konfirmasi",
+  notice: "Ini undangan contoh. Jawaban hanya tampil di layar ini.",
+  thanks: "Terima kasih, ",
+  edit: "Ubah jawaban",
 };

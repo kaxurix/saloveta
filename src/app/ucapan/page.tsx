@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Story from "@/components/Story";
-import { data } from "@/data/invitationData";
+import { data, designs } from "@/data/invitationData";
+
+export const metadata = { title: data.title, description: designs[0].detail };
 
 export default function Ucapan() {
   const available =

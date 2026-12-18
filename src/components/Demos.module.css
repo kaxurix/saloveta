@@ -1,0 +1,214 @@
+.book {
+  max-width: 430px;
+  margin: auto;
+  min-height: 100svh;
+  overflow: clip;
+}
+.book header,
+.book header a,
+.controls,
+.next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.book header {
+  height: 68px;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 0 6%;
+  background: #fffaf2ed;
+  font-size: 14px;
+  font-weight: 700;
+}
+.book header a {
+  margin-right: auto;
+  padding-block: 12px;
+}
+.book header span {
+  font-size: 11px;
+}
+.book section {
+  position: relative;
+  min-height: calc(100svh - 68px);
+  isolation: isolate;
+}
+.next {
+  background: var(--tone);
+  color: white;
+  border-radius: 60px;
+  min-height: 53px;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 750;
+  padding: 12px 24px;
+  box-shadow: 0 4px 0 #23171733;
+}
+.next:hover {
+  filter: brightness(1.12);
+}
+.album {
+  --tone: #b72c45;
+  background:
+    linear-gradient(90deg, #fff4 50%, transparent 50%) 0 0/28px 28px,
+    linear-gradient(#fff4 50%, transparent 50%) 0 0/28px 28px,
+    #c1deed;
+  color: #25374b;
+}
+.album p {
+  color: #314458;
+  font-weight: 550;
+}
+.album small {
+  color: var(--tone);
+}
+.snapshot,
+.letter {
+  background: #fffaf1;
+  box-shadow:
+    0 12px 30px #2d1c2833,
+    0 1px 3px #2d1c2833;
+  position: relative;
+  transform-style: preserve-3d;
+  display: grid;
+  justify-items: center;
+}
+.snapshot {
+  width: min(84%, 34svh);
+  padding: 12px;
+  gap: 13px;
+  margin: 10px 0;
+  color: var(--tone);
+}
+.album div.snapshot {
+  transform: rotate(-5deg);
+}
+.snapshot img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.snapshot:before,
+.letter:before {
+  content: "";
+  width: 93px;
+  height: 26px;
+  background: #f6d290cc;
+  position: absolute;
+  top: -12px;
+  transform: rotate(6deg);
+}
+.snapshot span {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background: #fffaf1;
+  padding: 8%;
+  display: grid;
+  place-items: center;
+  font: italic clamp(17px, 2.7svh, 23px)/1.4 var(--serif);
+}
+.snapshot img,
+.snapshot svg,
+.snapshot:before {
+  backface-visibility: hidden;
+}
+.letter {
+  padding: 36px 8%;
+  gap: 20px;
+  color: var(--tone);
+  text-align: left;
+  justify-items: start;
+}
+.letter p {
+  font: 400 20px/1.7 var(--serif);
+}
+.letter em {
+  font: italic 22px var(--serif);
+}
+.wedding {
+  --tone: #475940;
+  background: #fff9ed;
+  color: var(--tone);
+}
+.wedding section:has(> img) {
+  background: #211d1c6b;
+  color: white;
+  justify-content: end;
+  gap: 16px;
+  padding-bottom: 14svh;
+}
+.wedding section > img {
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+.wedding section:has(> img) :is(p, small) {
+  color: #fff9ed;
+}
+.wedding section:has(> img) .next {
+  background: #fff9ed;
+  color: var(--tone);
+  margin-top: 20px;
+}
+.wedding h1 {
+  font-style: italic;
+  font-weight: 460;
+  font-size: clamp(43px, 13vw, 56px);
+}
+.wedding h2 {
+  font-size: 22px;
+  font-weight: 540;
+}
+.schedule,
+.wedding form {
+  width: 100%;
+}
+.schedule {
+  padding: 20px 0;
+  border-block: 1px solid #bbc3a2;
+}
+.schedule > div,
+.wedding form div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 18px;
+  align-items: center;
+}
+.schedule > div > div + div {
+  border-left: 1px solid #bbc3a2;
+}
+.schedule p {
+  font-size: 14px;
+}
+.wedding form > input {
+  margin-top: 14px;
+  border: 1px solid #b5bc9e;
+  background: #fffdf5;
+  padding: 13px 16px;
+  border-radius: 10px;
+  width: 100%;
+}
+.wedding form div {
+  margin: 6px 0;
+}
+.wedding label {
+  font-size: 14px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+.wedding input[type="radio"] {
+  accent-color: var(--tone);
+  margin-right: 5px;
+}
+.wedding form p {
+  margin: 12px 0;
+}
+.wedding form p:last-child {
+  font-size: 12px;
+}
+.wedding form .next {
+  width: 100%;
+}

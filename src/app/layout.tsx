@@ -14,7 +14,10 @@ const sans = Plus_Jakarta_Sans({
   adjustFontFallback: false,
   fallback: ["LocalJakarta"],
 });
-export const metadata = { title: data.title };
+export const metadata = {
+  title: data.title,
+  metadataBase: new URL("https://saloveta.vercel.app"),
+};
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={serif.variable + " " + sans.variable}>
