@@ -47,9 +47,13 @@ try {
     await check("profile");
     if (width < 800) await click(p.menu);
     await link(p.collection);
-    for (const [i, design] of designs.entries()) {
-      await click(p.filters[i + 1]);
-      assert.equal(await page.locator("article").count(), 1);
+    for (const design of designs.slice(0, 3)) {
+      await click(p.filters[design.category]);
+      assert.equal(
+        await page.locator("article").count(),
+        designs.filter((d) => d.category === design.category).length,
+      );
+      await page.getByLabel(p.search).fill(design.name);
       assert.equal(
         await page
           .getByRole("link", { name: p.preview + " " + design.name })
@@ -59,6 +63,7 @@ try {
       await click(p.share);
       await page.getByText(p.shared).waitFor();
       assert.equal(await clipboard(), new URL(design.href, origin).href);
+      await page.getByLabel(p.search).clear();
     }
     await link(p.pick);
     await page.getByLabel(p.noteLabel).fill("Perayaan bulan Mei");

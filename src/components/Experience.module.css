@@ -1,0 +1,334 @@
+.scene {
+  background: linear-gradient(120deg, #fff7, #fff1), var(--scene);
+  color: #352232;
+}
+.scene .book {
+  background:
+    radial-gradient(#ffffff70 1.3px, transparent 1.6px) 0 0/23px 23px,
+    linear-gradient(170deg, #ffffff88, transparent 65%),
+    var(--scene);
+}
+.book section {
+  padding: 24px 6% 40px;
+  gap: 20px;
+}
+.book header {
+  color: var(--tone);
+}
+.book small,
+.book em {
+  color: var(--tone);
+}
+.book small:before,
+.book small:after {
+  background: currentColor;
+}
+.book h1 {
+  font-size: clamp(40px, 11vw, 52px);
+}
+.book p {
+  font-weight: 550;
+  color: inherit;
+  max-width: 315px;
+}
+.book section > button {
+  min-width: 65%;
+}
+.poster,
+.art,
+.bottle,
+.pulse,
+.record {
+  width: min(100%, 38svh, 330px);
+  margin: auto;
+}
+.art,
+.pulse,
+.record {
+  width: min(88%, 31svh, 278px);
+}
+.book .stage,
+.book form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+.stage h1 {
+  font-size: clamp(33px, 10vw, 42px);
+}
+.buttons,
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+.stage button,
+.buttons a,
+.buttons button,
+.order {
+  background: var(--tone);
+  color: white;
+  padding: 12px 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 21px;
+  box-shadow: 0 4px #251c3338;
+  font-weight: 750;
+  font-size: 14px;
+  min-height: 46px;
+  min-width: 46px;
+}
+.stage button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.stage button:is([aria-pressed="true"], [data-lit="true"]) {
+  background: #fff2b9;
+  color: #32243c;
+  opacity: 1;
+  transform: translateY(-5px);
+}
+.book .stage .bottle {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.bottle svg {
+  width: 100%;
+}
+.stage progress {
+  accent-color: var(--tone);
+  width: 72%;
+}
+.hold {
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.palette button {
+  border: 3px solid white;
+  border-radius: 50%;
+}
+.stage input {
+  width: 100%;
+  padding: 16px 24px;
+  background: white;
+  border: 1px solid var(--tone);
+  border-radius: 18px;
+}
+.stage blockquote,
+.note {
+  background: #fff9ea;
+  padding: 32px 24px;
+  box-shadow: 0 13px 28px #41191a26;
+  border-radius: 5px;
+  line-height: 1.75;
+  color: #40233a;
+}
+.stage blockquote {
+  font: italic 22px/1.6 var(--serif);
+}
+.note {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  outline: 1px dashed var(--tone);
+  outline-offset: -10px;
+  width: 97%;
+}
+.note svg,
+.note b {
+  color: var(--tone);
+}
+.note b {
+  font: italic 25px var(--serif);
+}
+.note h1 {
+  font-size: 36px;
+}
+.note em {
+  font: italic 22px var(--serif);
+}
+.order {
+  background: #fff8ed;
+  color: var(--tone);
+}
+.photos {
+  width: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.photos figure {
+  grid-area: 1/1;
+  background: #fffaf2;
+  box-shadow: 0 7px 16px #4324;
+  padding: 10px;
+  width: min(80%, 33svh);
+  margin: 8px 0 20px;
+  font: italic 18px/2 var(--serif);
+}
+.photos img {
+  width: 100%;
+}
+.scene:is([data-story="bulan"], [data-story="labu"], [data-story="roket"])
+  .book {
+  background:
+    radial-gradient(#fff6 1px, transparent 1.6px) 0 0/39px 39px,
+    radial-gradient(ellipse at 50% 40%, #aa91ff40, transparent 65%),
+    var(--scene);
+  color: #fff9ee;
+}
+.scene:is([data-story="bulan"], [data-story="labu"], [data-story="roket"])
+  small {
+  color: #ffda89;
+}
+.scene:is([data-story="bulan"], [data-story="labu"], [data-story="roket"])
+  .stage
+  > button,
+.scene[data-story="roket"] .buttons button {
+  background: #ffdb91;
+  color: #292446;
+}
+.sky,
+.orbit,
+.cards {
+  width: min(100%, 39svh);
+  position: relative;
+}
+.sky {
+  aspect-ratio: 1;
+}
+.sky svg {
+  width: 100%;
+}
+.sky button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 44px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #ffffff24;
+}
+.sky button:disabled {
+  opacity: 1;
+  color: #ffce58;
+  background: none;
+  box-shadow: none;
+}
+.cards,
+.orbit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.cards button,
+.orbit div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1px solid #fff6;
+  background: #ffffff17;
+  padding: 0;
+}
+.cards button {
+  aspect-ratio: 0.72;
+  color: #ffcf7a;
+  font-size: 27px;
+}
+.cards button:disabled {
+  background: #ffe2b0;
+  opacity: 1;
+}
+.orbit b {
+  background: #9b8598;
+  border-radius: 50% 43% 30% 40%;
+  width: 50%;
+  aspect-ratio: 1;
+  box-shadow: inset -7px -8px #665674;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster {
+    animation: float 4s ease-in-out infinite;
+  }
+  .pulse svg {
+    animation: beat 0.72s ease infinite;
+  }
+  @keyframes beat {
+    40% {
+      scale: 1.08;
+    }
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -9px;
+      rotate: 3deg;
+    }
+  }
+}
+.keepsake {
+  width: 60%;
+  margin-bottom: -12px;
+}
+.scene[data-story="wisuda"] .note {
+  outline: 4px double #ae7d36;
+  background:
+    linear-gradient(30deg, #efc46a38, transparent 33% 66%, #efc46a38), #fffdf5;
+}
+.scene[data-story="wisuda"] .note b {
+  font-size: 34px;
+  border-bottom: 1px solid #ae7d36;
+}
+.scene[data-story="kafe"] .note,
+.scene[data-story="kado"] .note {
+  outline: none;
+  font-family: monospace;
+}
+.scene[data-story="kafe"] .note b,
+.scene[data-story="kado"] .note b {
+  border-block: 2px dashed;
+  width: 100%;
+  padding: 12px 0;
+}
+.scene[data-story="ayah"] .book,
+.scene[data-story="kamera"] .book {
+  background-image:
+    linear-gradient(#fff4 1px, transparent 1px),
+    linear-gradient(90deg, #fff4 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.scene[data-story="botol"] .book {
+  background-image:
+    radial-gradient(ellipse at top, #fffbe9, transparent 65%),
+    repeating-radial-gradient(
+      ellipse at 0 100%,
+      #fff4 0 2px,
+      transparent 3px 28px
+    );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record[data-playing="true"] {
+    animation: rock 0.65s infinite;
+  }
+  .sky button:disabled {
+    animation: pop 0.4s ease-out;
+  }
+  @keyframes rock {
+    50% {
+      rotate: 6deg;
+      scale: 1.06;
+    }
+  }
+  @keyframes pop {
+    50% {
+      scale: 1.3;
+    }
+  }
+}

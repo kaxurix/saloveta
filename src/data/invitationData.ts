@@ -24,19 +24,39 @@ export const data = {
     greeting: "Psst, ",
     line: "Ada paket!",
     pet: "Elus Oyen",
-    meows: ["Meong!", "Eh, enak…", "Prrr…", "Bonus elus?", "Aku ikut pulang, ya?"],
+    meows: [
+      "Meong!",
+      "Eh, enak…",
+      "Prrr…",
+      "Bonus elus?",
+      "Aku ikut pulang, ya?",
+    ],
     from: "Kurir Oyen • titipan " + sender,
     hint: "Nyalain suara, ada musiknya",
     prompts: [
-      ["Katanya isinya bikin salting. Aku mau intip, tapi nggak punya jempol.", "Buka paket"],
-      ["Bentar. Bukti penerimaan paketnya kurang satu senyum.", "Nih, udah senyum!"],
-      ["Yah, " + sender + " bener. Kalau senyum kamu bahaya juga.", "Oyen, sini paketnya!"],
+      [
+        "Katanya isinya bikin salting. Aku mau intip, tapi nggak punya jempol.",
+        "Buka paket",
+      ],
+      [
+        "Bentar. Bukti penerimaan paketnya kurang satu senyum.",
+        "Nih, udah senyum!",
+      ],
+      [
+        "Yah, " + sender + " bener. Kalau senyum kamu bahaya juga.",
+        "Oyen, sini paketnya!",
+      ],
     ],
   },
   dodge: {
     title: "Hari ini kamu mau dimanja, kan?",
     hint: "Oyen ditugasin buat memastikan kamu bilang iya.",
-    reactions: ["Lho. Kok malah ngejar yang itu?", "Oyen mulai mempertanyakan kariernya.", "Gajiku satu ikan. Jangan dipersulit.", "Kita bisa selesai sebelum makan siang, kan?"],
+    reactions: [
+      "Lho. Kok malah ngejar yang itu?",
+      "Oyen mulai mempertanyakan kariernya.",
+      "Gajiku satu ikan. Jangan dipersulit.",
+      "Kita bisa selesai sebelum makan siang, kan?",
+    ],
     yes: "Ya, mau!",
     no: ["Nggak", "Eh, kabur", "Nggak dulu", "Nyaris!", "Capek…"],
   },
@@ -45,7 +65,11 @@ export const data = {
   quiz: [
     {
       q: "Aku bilang “nggak lapar”. Lima menit kemudian…",
-      options: ["Aku tetap konsisten", "Kentangmu tinggal tiga", "Aku pesan salad"],
+      options: [
+        "Aku tetap konsisten",
+        "Kentangmu tinggal tiga",
+        "Aku pesan salad",
+      ],
       answer: 1,
       feedback: [
         "Konsisten kok. Konsisten nyolong kentangmu.",
@@ -55,7 +79,11 @@ export const data = {
     },
     {
       q: "Jam 00.47, aku kirim “kamu udah tidur?” Artinya?",
-      options: ["Ada video kucing yang wajib ditonton", "Aku mau bahas masa depan", "Cuma survei jam tidur"],
+      options: [
+        "Ada video kucing yang wajib ditonton",
+        "Aku mau bahas masa depan",
+        "Cuma survei jam tidur",
+      ],
       answer: 0,
       feedback: [
         "Iya. Kucingnya bersin terus kaget sendiri. Penting banget.",
@@ -131,14 +159,19 @@ export const data = {
       title: "Menang debat",
       note: "Sekali pakai, kamu langsung benar.",
     },
-    { id: "KOPI", title: "Ngopi berdua", note: "Termasuk sesi gosip dan isi ulang pelukan." },
+    {
+      id: "KOPI",
+      title: "Ngopi berdua",
+      note: "Termasuk sesi gosip dan isi ulang pelukan.",
+    },
   ],
 };
 
 export const profile = {
   brand: "Saloveta",
   title: "Saloveta — Ucapan & Undangan Digital Interaktif",
-  description: "Saloveta merangkai foto, musik, dan cerita kamu jadi ucapan atau undangan digital yang bisa dibuka dari satu tautan.",
+  description:
+    "Saloveta merangkai foto, musik, dan cerita kamu jadi ucapan atau undangan digital yang bisa dibuka dari satu tautan.",
   menu: "Menu",
   close: "Tutup menu",
   intro: "Ucapan & undangan digital",
@@ -146,11 +179,20 @@ export const profile = {
   accent: "sejuta rasa.",
   lead: "Jadikan foto, lagu, dan cerita kalian hadiah digital yang bisa dibuka, dimainkan, dan dikenang.",
   photos: [
-    { src: "/senja.webp", alt: "Dua tangan membentuk hati saat matahari terbenam", caption: "Untukmu" },
-    { src: "/buket.webp", alt: "Pengantin membawa buket bunga di bawah sinar sore", caption: "Hari kita" },
+    {
+      src: "/senja.webp",
+      alt: "Dua tangan membentuk hati saat matahari terbenam",
+      caption: "Untukmu",
+    },
+    {
+      src: "/buket.webp",
+      alt: "Pengantin membawa buket bunga di bawah sinar sore",
+      caption: "Hari kita",
+    },
   ],
   demo: "Coba demo",
-  explore: "Lihat koleksi",
+  explore: "Lihat",
+  designsLabel: "desain",
   collection: "Koleksi",
   collectionTitle: "Pilih momenmu",
   preview: "Buka demo",
@@ -161,32 +203,78 @@ export const profile = {
   remove: "Hapus pilihan",
   hint: "Buka aku!",
   salutation: "Untukmu,",
-  filters: ["Semua", "Ulang tahun", "Anniversary", "Pernikahan"],
+  filters: [
+    "Semua",
+    "Ulang tahun",
+    "Anniversary",
+    "Pernikahan",
+    "Untukmu",
+    "Keluarga",
+    "Wisuda",
+  ],
+  search: "Cari tema atau aktivitas",
+  favorites: "Favorit",
+  save: "Simpan",
+  unsave: "Hapus dari favorit",
+  empty: "Belum ada desain yang cocok.",
+  emptySaved:
+    "Ketuk hati di sampul untuk menyimpan favoritmu di perangkat ini.",
+  clear: "Lihat semua",
+  count: "demo interaktif",
+  surprise: "Pilihkan untukku",
+  prev: "Sorotan sebelumnya",
+  next: "Sorotan berikutnya",
+
   faq: "Tanya jawab",
   questions: [
-    ["Apa saja yang bisa aku ubah?", "Nama, isi surat, foto, dan lagu bisa kamu pilih sendiri. Kalau ada ide permainan atau tema khusus, ceritakan saat memesan supaya kami bisa cek dulu."],
-    ["Berapa biaya dan lama pembuatannya?", "Biaya dan waktu pengerjaan mengikuti desain, fitur, dan tanggal yang kamu butuhkan. Sebutkan tenggatnya di pesan agar kami bisa memastikan jadwal dan memberi penawaran."],
-    ["Bagaimana cara mengirim hadiahnya?", "Setelah kamu menyetujui pratinjau, bagikan tautannya lewat chat. Penerima cukup membuka tautan di browser HP tanpa memasang aplikasi."],
+    [
+      "Apa saja yang bisa aku ubah?",
+      "Nama, isi surat, foto, dan lagu bisa kamu pilih sendiri. Kalau ada ide permainan atau tema khusus, ceritakan saat memesan supaya kami bisa cek dulu.",
+    ],
+    [
+      "Berapa biaya dan lama pembuatannya?",
+      "Biaya dan waktu pengerjaan mengikuti desain, fitur, dan tanggal yang kamu butuhkan. Sebutkan tenggatnya di pesan agar kami bisa memastikan jadwal dan memberi penawaran.",
+    ],
+    [
+      "Bagaimana cara mengirim hadiahnya?",
+      "Setelah kamu menyetujui pratinjau, bagikan tautannya lewat chat. Penerima cukup membuka tautan di browser HP tanpa memasang aplikasi.",
+    ],
   ],
   order: "Mulai pesan",
   about: "Tentang Saloveta",
   aboutTitle: "Kecil di layar, lama di ingatan.",
   services: [
-    { name: "Ucapan interaktif", text: "Buat yang ulang tahun, jadian, atau sekadar lagi kamu kangenin. Sisipkan kuis receh, foto berdua, dan voucher traktiran." },
-    { name: "Undangan digital", text: "Ajak orang terdekat merayakan hari spesialmu. Ceritakan rencana acara, pilihan warna, dan detail yang ingin kamu bagikan." },
+    {
+      name: "Ucapan interaktif",
+      text: "Buat yang ulang tahun, jadian, atau sekadar lagi kamu kangenin. Sisipkan kuis receh, foto berdua, dan voucher traktiran.",
+    },
+    {
+      name: "Undangan digital",
+      text: "Ajak orang terdekat merayakan hari spesialmu. Ceritakan rencana acara, pilihan warna, dan detail yang ingin kamu bagikan.",
+    },
   ],
   how: "Cara pesan",
   steps: [
-    ["Ceritakan momennya", "Pilih desain dan tulis ide singkatmu di formulir. Masih bingung mau mulai dari mana? Sebutkan saja acaranya."],
-    ["Sepakati detailnya", "Bahas konsep, biaya, dan jadwal dengan Saloveta. Setelah cocok, siapkan foto, pesan, dan lagu pilihanmu."],
-    ["Cek dulu, lalu bagikan", "Buka pratinjau di HP. Kalau semuanya sudah pas, kirim tautannya ke orang tersayang."],
+    [
+      "Ceritakan momennya",
+      "Pilih desain dan tulis ide singkatmu di formulir. Masih bingung mau mulai dari mana? Sebutkan saja acaranya.",
+    ],
+    [
+      "Sepakati detailnya",
+      "Bahas konsep, biaya, dan jadwal dengan Saloveta. Setelah cocok, siapkan foto, pesan, dan lagu pilihanmu.",
+    ],
+    [
+      "Cek dulu, lalu bagikan",
+      "Buka pratinjau di HP. Kalau semuanya sudah pas, kirim tautannya ke orang tersayang.",
+    ],
   ],
   // Isi dengan nomor WhatsApp bisnis berformat internasional, tanpa tanda +.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "",
   formTitle: "Mau bikin apa?",
   serviceLabel: "Pilihan layanan",
   noteLabel: "Ceritakan sedikit tentang acaramu",
-  example: "Misalnya, ulang tahun sahabat tanggal 12 Mei. Aku mau tema piknik dan kuis lucu.",
+  example:
+    "Misalnya, ulang tahun sahabat tanggal 12 Mei. Aku mau tema piknik dan kuis lucu.",
   message: "Hai Saloveta, aku mau tanya biaya dan jadwal untuk",
   send: "Lanjut ke WhatsApp",
   copy: "Salin pesan",
@@ -196,19 +284,238 @@ export const profile = {
   top: "Kembali ke atas",
 };
 
+export const play = {
+  start: "Mulai",
+  repeat: "Main lagi",
+  finish: "Buka surat",
+  onward: "Demo berikutnya",
+  next: "Lanjut",
+  gift: "Untukmu",
+  shake: "Goyang botol",
+  collected: "Terkumpul",
+  hold: "Tekan dan tahan",
+  filled: "Terisi",
+  wrong: "Belum pas, coba lagi.",
+  mix: "Racik minuman",
+  develop: "Cetak foto",
+  card: "Kartu",
+  found: "Pasangan",
+  name: "Nama panggilan",
+  print: "Buka piagam",
+  directions: ["Atas", "Kiri", "Kanan", "Bawah"],
+  listen: "Putar urutan nada",
+  stars: "Bintang",
+  tune: ["Do", "Mi", "Sol", "Si"],
+  colors: ["#f56783", "#ffa83d", "#b590e1", "#fff6dc", "#ed353c"],
+  blossoms: ["Peony", "Marigold", "Aster", "Daisy", "Mawar"],
+  toppings: ["Stroberi", "Jeruk", "Anggur", "Krim", "Ceri"],
+  drinks: ["Matcha", "Ubi ungu", "Kopi"],
+  milks: ["Susu oat", "Susu kelapa", "Susu segar"],
+  treats: ["Piknik berdua", "Nonton pilihanmu", "Es krim dua rasa"],
+  dad: ["Bekal pagi", "Jemputan hujan", "Telepon malam"],
+  notes: [
+    "Ayah selalu bilang kebetulan masak banyak. Padahal telur dadarnya selalu persis bentuk kesukaanku.",
+    "Jas hujan kebesaran itu masih kusimpan. Aku ingat Ayah pulang dengan pundak basah supaya aku tetap kering.",
+    "Pertanyaan pendek Ayah, “Sudah makan?”, selalu membuat kos yang sepi ini terasa seperti rumah.",
+  ],
+  letter: "Salam sayang",
+  score: "Nada benar",
+  level: "Tingkat",
+  route: "Gerakkan roket ke hati. Hindari batu angkasa.",
+  chosen: "Pilihanmu",
+  rhythm: [0, 1, 2, 1, 3],
+  pairs: ["🌙", "🍬", "🎃", "🦇"],
+};
+export const specials = [
+  {
+    slug: "botol",
+    name: "Surat Ombak",
+    category: 4,
+    bg: "#9edee7",
+    tone: "#116078",
+    detail: "Goyang botol tiga kali untuk membaca pesan dari seberang laut.",
+    action: "Ketuk botol sampai sumbatnya terlepas.",
+    title: "Dari seberang sini",
+    letter:
+      "Aku menitipkan peluk ke ombak. Kalau nanti kamu ke pantai dan ujung sepatumu basah, anggap saja pesanku sudah sampai.",
+  },
+  {
+    slug: "buket",
+    name: "Taman Rindu",
+    category: 2,
+    bg: "#f9cedd",
+    tone: "#993451",
+    detail: "Pilih tiga bunga dan rangkai buket untuk hari jadi kalian.",
+    action: "Pilih tiga tangkai. Bunga yang sama boleh dipilih lagi.",
+    title: "Tiga hal kecil",
+    letter:
+      "Caramu menyisakan gigitan terakhir, mengingat lagu favoritku, dan selalu berjalan di sisi jalan yang ramai. Itu tiga dari ribuan alasan aku masih jatuh cinta.",
+  },
+  {
+    slug: "bulan",
+    name: "Langit Nara",
+    category: 1,
+    bg: "#242458",
+    tone: "#3f3789",
+    detail: "Sambungkan bintang untuk membuka doa ulang tahun.",
+    action: "Ketuk bintang dari angka terkecil sampai terbentuk rasi.",
+    title: "Untuk bintangku",
+    letter:
+      "Selamat ulang tahun, Nara. Semoga tahun ini ada lebih banyak malam untuk menatap langit tanpa terburu-buru dan lebih banyak pagi yang kamu tunggu.",
+  },
+  {
+    slug: "kafe",
+    name: "Kafe Sore",
+    category: 4,
+    bg: "#c4dfae",
+    tone: "#38573b",
+    detail: "Racik latte favoritmu dan temukan pesan di balik struk.",
+    action: "Pilih rasa, lalu tambahkan susu kesukaanmu.",
+    title: "Satu meja untuk dua",
+    letter:
+      "Pesananmu sudah siap. Meja dekat jendela sengaja kukosongkan untuk cerita panjangmu. Hari ini, aku yang traktir.",
+  },
+  {
+    slug: "piringan",
+    name: "Nada Berdua",
+    category: 2,
+    bg: "#ffb181",
+    tone: "#783044",
+    detail: "Dengarkan lima nada, lalu mainkan kembali melodi kita.",
+    action: "Ikuti urutan tuts yang menyala. Salah nada? Ulangi nada itu saja.",
+    title: "Lagu di perjalanan",
+    letter:
+      "Lagu pertama yang kita nyanyikan bersama terdengar berantakan. Kamu lupa liriknya, aku salah nada. Sejak itu, lagu itu jadi favoritku.",
+  },
+  {
+    slug: "detak",
+    name: "Detak Cinta",
+    category: 2,
+    bg: "#f994a7",
+    tone: "#a01448",
+    detail: "Tahan tombol sampai meteran cinta penuh dan hati berdebar.",
+    action:
+      "Tekan dan tahan sampai penuh. Kamu juga bisa mengetuk berkali-kali.",
+    title: "Masih berdebar",
+    letter:
+      "Setelah sekian banyak janji temu, aku masih merapikan rambut di kaca spion sebelum menjemputmu. Selamat hari jadi, kesayanganku.",
+  },
+  {
+    slug: "kamera",
+    name: "Kamera Saku",
+    category: 4,
+    bg: "#f5d47e",
+    tone: "#784127",
+    detail: "Cetak tiga foto instan dan kumpulkan potongan perjalanan kita.",
+    action: "Ketuk tombol cetak untuk mengeluarkan foto satu per satu.",
+    title: "Di luar bingkai",
+    letter:
+      "Bagian terbaik dari foto-foto ini ada di belakang kamera. Kamu, aku, dan hitungan ketiga yang selalu berakhir dengan tawa.",
+  },
+  {
+    slug: "kue",
+    name: "Toko Manis",
+    category: 1,
+    bg: "#ffd8ca",
+    tone: "#9d2d3b",
+    detail: "Hias kue dengan lima topping sebelum membuat permohonan.",
+    action: "Pilih lima topping untuk menghias kue ulang tahunmu.",
+    title: "Satu potong lagi",
+    letter:
+      "Selamat bertambah usia! Semoga setiap hal yang kamu tunggu datang tepat waktu. Potongan dengan buah paling banyak sudah kusisihkan untukmu.",
+  },
+  {
+    slug: "labu",
+    name: "Pesta Labu",
+    category: 4,
+    bg: "#432956",
+    tone: "#623178",
+    detail: "Temukan empat pasang kartu di pesta kostum tengah malam.",
+    action: "Balik dua kartu sekaligus. Temukan semua pasangannya.",
+    title: "Kejutan tengah malam",
+    letter:
+      "Rahasia kecilku? Sejak kita bertemu, film seram terasa kurang seram. Mungkin karena kamu selalu lebih dulu berteriak. Ayo nonton lagi!",
+  },
+  {
+    slug: "ayah",
+    name: "Pos untuk Ayah",
+    category: 5,
+    bg: "#b6d1e4",
+    tone: "#294c6c",
+    detail: "Buka tiga kartu pos berisi kenangan kecil bersama Ayah.",
+    action: "Pilih satu kenangan untuk dibaca. Kunjungi ketiganya.",
+    title: "Untuk Ayah",
+    letter:
+      "Dulu aku kira semua ayah tahu cara membetulkan apa saja. Sekarang aku tahu, Ayah belajar satu per satu demi aku. Terima kasih, Yah.",
+  },
+  {
+    slug: "wisuda",
+    name: "Topi Terbang",
+    category: 6,
+    bg: "#e9d2fb",
+    tone: "#563d85",
+    detail: "Isi namamu untuk membuka piagam kelulusan dan hujan konfeti.",
+    action: "Nama siapa yang pantas dirayakan hari ini?",
+    title: "Selamat wisuda",
+    letter:
+      "Untuk semua malam panjang, revisi yang tak terhitung, dan keberanian mencoba lagi. Hari ini namamu dipanggil. Aku ikut bangga!",
+  },
+  {
+    slug: "roket",
+    name: "Misi Orbit",
+    category: 1,
+    bg: "#193659",
+    tone: "#22588d",
+    detail: "Kemudikan roket dan antar hadiah ulang tahun ke planet cinta.",
+    action: "Antar hadiah melewati asteroid dengan tombol arah.",
+    title: "Misi berhasil!",
+    letter:
+      "Satu putaran lagi mengelilingi matahari. Selamat ulang tahun, Kapten! Semoga orbit barumu penuh kejutan dan teman seperjalanan yang baik.",
+  },
+  {
+    slug: "kado",
+    name: "Kotak Rahasia",
+    category: 5,
+    bg: "#b3e3d6",
+    tone: "#216052",
+    detail: "Pilih salah satu dari tiga kado untuk membuka kupon keluarga.",
+    action: "Ada tiga kotak. Pilih satu untuk menentukan acara Minggu kita.",
+    title: "Kupon hari Minggu",
+    letter:
+      "Tunjukkan kupon ini saat sarapan. Hari Minggu kali ini kita kosongkan jadwal, simpan ponsel, lalu nikmati waktu bersama.",
+  },
+] as const;
+export type Special = (typeof specials)[number];
+
 export const designs = [
   {
-    name: "Paket dari Oyen", href: "/ucapan", service: 0,
+    name: "Paket dari Oyen",
+    href: "/ucapan",
+    category: 1,
+    service: 0,
     detail: "Elus Oyen, jawab kuis, lalu tiup lilin untuk membuka hadiah.",
   },
   {
-    name: "Album Kita", href: "/anniversary", service: 0,
+    name: "Album Kita",
+    href: "/anniversary",
+    category: 2,
+    service: 0,
     detail: "Balik tiap foto dan temukan surat kecil di akhir album.",
   },
   {
-    name: "Janji Senja", href: "/undangan", service: 1,
+    name: "Janji Senja",
+    href: "/undangan",
+    category: 3,
+    service: 1,
     detail: "Buka undangan, lihat jadwal akad dan resepsi, lalu coba RSVP.",
   },
+  ...specials.map(({ slug, name, detail, category }) => ({
+    href: "/demo/" + slug,
+    name,
+    detail,
+    category,
+    service: 0,
+  })),
 ];
 
 export const album = {
@@ -231,8 +538,12 @@ export const wedding = {
   date: "Minggu, 12 Desember 2027",
   venue: "Taman Melati, Bandung",
   open: "Buka undangan",
-  welcome: "Kami mengundangmu untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.",
-  events: [["Akad nikah", "09.00 WIB"], ["Resepsi", "11.00 – 14.00 WIB"]],
+  welcome:
+    "Kami mengundangmu untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.",
+  events: [
+    ["Akad nikah", "09.00 WIB"],
+    ["Resepsi", "11.00 – 14.00 WIB"],
+  ],
   rsvp: "Konfirmasi kehadiran",
   guest: "Nama tamu",
   answers: ["Hadir", "Berhalangan"],

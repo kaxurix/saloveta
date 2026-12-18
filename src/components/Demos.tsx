@@ -22,11 +22,15 @@ import {
 } from "@/data/invitationData";
 import s from "./Demos.module.css";
 
-function Book({
+export function Book({
+  cover,
+  silentStart,
   theme,
   start,
   children,
 }: {
+  cover?: ReactNode;
+  silentStart?: boolean;
   theme: string;
   start: string;
   children: ReactNode;
@@ -86,39 +90,40 @@ function Book({
               children
             ) : (
               <>
-                {theme === s.wedding ? (
-                  <>
-                    <Image
-                      src={p.photos[1].src}
-                      alt={p.photos[1].alt}
-                      fill
-                      loading="eager"
-                    />
-                    <small>{w.intro}</small>
-                    <h1>{w.title}</h1>
-                    <p>{w.date}</p>
-                  </>
-                ) : (
-                  <>
-                    <small>{a.caption}</small>
-                    <h1>{a.title}</h1>
-                    <div className={s.snapshot}>
+                {cover ??
+                  (theme === s.wedding ? (
+                    <>
                       <Image
-                        src={p.photos[0].src}
-                        alt={p.photos[0].alt}
-                        width={640}
-                        height={680}
+                        src={p.photos[1].src}
+                        alt={p.photos[1].alt}
+                        fill
                         loading="eager"
                       />
-                      <Heart fill="currentColor" size={26} />
-                    </div>
-                    <p>{a.intro}</p>
-                  </>
-                )}
+                      <small>{w.intro}</small>
+                      <h1>{w.title}</h1>
+                      <p>{w.date}</p>
+                    </>
+                  ) : (
+                    <>
+                      <small>{a.caption}</small>
+                      <h1>{a.title}</h1>
+                      <div className={s.snapshot}>
+                        <Image
+                          src={p.photos[0].src}
+                          alt={p.photos[0].alt}
+                          width={640}
+                          height={680}
+                          loading="eager"
+                        />
+                        <Heart fill="currentColor" size={26} />
+                      </div>
+                      <p>{a.intro}</p>
+                    </>
+                  ))}
                 <button
                   className={s.next}
                   onClick={() => {
-                    if (!touched.current) play();
+                    if (!touched.current && !silentStart) play();
                     setOpen(true);
                     window.scrollTo(0, 0);
                   }}

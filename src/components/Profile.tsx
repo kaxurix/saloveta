@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
 import {
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Shuffle,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
@@ -19,7 +23,14 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { profile as p, designs, wedding, data } from "@/data/invitationData";
+import Souvenir from "./Souvenir";
+import {
+  profile as p,
+  designs,
+  wedding,
+  data,
+  specials,
+} from "@/data/invitationData";
 import { LovePost, Postmark } from "./LovePost";
 import { Oyen } from "./Oyen";
 import s from "./Profile.module.css";
@@ -167,6 +178,7 @@ function Share({ href }: { href: string }) {
 }
 
 function Cover({ index }: { index: number }) {
+  if (index >= 3) return <Souvenir slug={specials[index - 3].slug} />;
   if (index === 0) return <Oyen parcel mood={1} />;
   if (index === 1)
     return (
@@ -198,8 +210,100 @@ function Cover({ index }: { index: number }) {
   );
 }
 
+function Spotlight() {
+  const [slide, set] = useState(0);
+  const featured = [1, 3, 4, 5, 6];
+  const index = featured[slide],
+    item = designs[index];
+  const art = specials[index - 3];
+  return (
+    <div className={s.feature}>
+      <Link
+        className={s.art}
+        href={item.href}
+        aria-label={p.hint + " " + item.name}
+      >
+        <motion.div
+          key={slide}
+          initial={false}
+          animate={{ rotate: slide % 2 ? -2 : 0 }}
+          whileTap={{ scale: 0.94 }}
+        >
+          {slide === 0 ? (
+            <LovePost />
+          ) : (
+            <div className={s.featureArt} style={{ backgroundColor: art.bg }}>
+              <Souvenir slug={art.slug} />
+            </div>
+          )}
+        </motion.div>
+      </Link>
+      <div className={s.dots}>
+        <button
+          aria-label={p.prev}
+          onClick={() => set((slide + featured.length - 1) % featured.length)}
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <Link href={item.href} aria-live="polite">
+          <Play size={13} fill="currentColor" />
+          {item.name}
+        </Link>
+        <button
+          aria-label={p.next}
+          onClick={() => set((slide + 1) % featured.length)}
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const favoritesKey = "saloveta:favorites";
 function Collection({ pick }: { pick: (i: number) => void }) {
   const [filter, set] = useState(0);
+  const [query, search] = useState("");
+  const [favorites, save] = useState<string[]>([]);
+  const [savedOnly, limit] = useState(false);
+  useEffect(() => {
+    function restore() {
+      try {
+        const found: unknown = JSON.parse(
+          localStorage.getItem(favoritesKey) ?? "[]",
+        );
+        if (Array.isArray(found))
+          save(found.filter((href) => designs.some((d) => d.href === href)));
+      } catch {
+        /* Private browsing may block storage. */
+      }
+    }
+    restore();
+    window.addEventListener("storage", restore);
+    return () => window.removeEventListener("storage", restore);
+  }, []);
+  function toggle(href: string) {
+    const next = favorites.includes(href)
+      ? favorites.filter((item) => item !== href)
+      : [...favorites, href];
+    save(next);
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify(next));
+    } catch {
+      /* In-memory list stays available. */
+    }
+  }
+  const visible = designs
+    .map((item, i) => ({ ...item, i }))
+    .filter(
+      ({ category, name, detail, href }) =>
+        (!filter || filter === category) &&
+        (!savedOnly || favorites.includes(href)) &&
+        [name, detail, p.filters[category]]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()),
+    );
   return (
     <section className={s.collection} id="koleksi">
       <div className={s.heading}>
@@ -207,26 +311,74 @@ function Collection({ pick }: { pick: (i: number) => void }) {
           {p.collectionTitle}
           <span aria-hidden>✳</span>
         </h2>
-        <div className={s.filters}>
-          {p.filters.map((name, i) => (
-            <button
-              key={name}
-              aria-pressed={filter === i}
-              onClick={() => set(i)}
-            >
-              {name}
-            </button>
-          ))}
+        <div className={s.tools}>
+          <label>
+            <Search size={18} />
+            <input
+              type="search"
+              value={query}
+              aria-label={p.search}
+              placeholder={p.search}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <button aria-pressed={savedOnly} onClick={() => limit(!savedOnly)}>
+            <Heart size={17} fill={savedOnly ? "currentColor" : "none"} />
+            {p.favorites} {favorites.length}
+          </button>
         </div>
       </div>
+      <div className={s.filters}>
+        {p.filters.map((name, i) => (
+          <button key={name} aria-pressed={filter === i} onClick={() => set(i)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className={s.result}>
+        <span aria-live="polite">
+          {visible.length} {p.count}
+        </span>
+        <button
+          disabled={!visible.length}
+          onClick={() => {
+            location.assign(
+              visible[Math.floor(Math.random() * visible.length)].href,
+            );
+          }}
+        >
+          <Shuffle size={16} />
+          {p.surprise}
+        </button>
+      </div>
+      {!visible.length && (
+        <div className={s.empty}>
+          <Heart size={38} />
+          <p>{savedOnly && !favorites.length ? p.emptySaved : p.empty}</p>
+          <button
+            className={s.primary}
+            onClick={() => {
+              limit(false);
+              set(0);
+              search("");
+            }}
+          >
+            {p.clear}
+          </button>
+        </div>
+      )}
       <div className={s.grid}>
-        {designs.map(({ href, name, detail }, i) =>
-          filter && filter !== i + 1 ? null : (
+        {visible.map(({ href, name, detail, category, i }) => {
+          const saved = favorites.includes(href);
+          const art = specials[i - 3];
+          return (
             <motion.article key={href} layout="position" initial={false}>
               <Link
+                prefetch={false}
                 href={href}
                 className={s.cover}
                 data-design={i}
+                style={art ? { backgroundColor: art.bg } : undefined}
                 aria-label={p.preview + " " + name}
               >
                 <Cover index={i} />
@@ -235,20 +387,31 @@ function Collection({ pick }: { pick: (i: number) => void }) {
                   {p.preview}
                 </span>
               </Link>
+              <button
+                className={s.save}
+                aria-pressed={saved}
+                aria-label={(saved ? p.unsave : p.save) + " " + name}
+                onClick={() => toggle(href)}
+              >
+                <Heart size={18} fill={saved ? "currentColor" : "none"} />
+              </button>
               <div className={s.row}>
-                <h3>
-                  <Link href={href}>{name}</Link>
-                </h3>
+                <strong>{p.filters[category]}</strong>
                 <Share href={href} />
               </div>
+              <h3>
+                <Link prefetch={false} href={href}>
+                  {name}
+                </Link>
+              </h3>
               <p>{detail}</p>
               <a href="#pesan" onClick={() => pick(i)}>
                 {p.pick}
                 <ArrowUpRight size={17} />
               </a>
             </motion.article>
-          ),
-        )}
+          );
+        })}
       </div>
     </section>
   );
@@ -257,6 +420,22 @@ function Collection({ pick }: { pick: (i: number) => void }) {
 export default function Profile() {
   const [open, toggle] = useState(false);
   const [picked, pick] = useState<number | null>(null);
+  useEffect(() => {
+    function fromUrl() {
+      const slug = new URLSearchParams(location.search).get("desain");
+      if (!slug) return;
+      const i = designs.findIndex((d) => d.href === "/demo/" + slug);
+      if (i >= 0) {
+        pick(i);
+        const url = new URL(location.href);
+        url.searchParams.delete("desain");
+        history.replaceState(history.state, "", url);
+      }
+    }
+    fromUrl();
+    window.addEventListener("popstate", fromUrl);
+    return () => window.removeEventListener("popstate", fromUrl);
+  }, []);
   return (
     <MotionConfig
       reducedMotion="user"
@@ -315,7 +494,7 @@ export default function Profile() {
             <p>{p.lead}</p>
             <div className={s.actions}>
               <a href="#koleksi" className={s.primary}>
-                {p.explore}
+                {p.explore} {designs.length} {p.designsLabel}
                 <ArrowRight size={19} />
               </a>
               <Link href={designs[0].href}>
@@ -324,13 +503,7 @@ export default function Profile() {
               </Link>
             </div>
           </div>
-          <Link
-            className={s.art}
-            href={designs[1].href}
-            aria-label={p.hint + " " + designs[1].name}
-          >
-            <LovePost />
-          </Link>
+          <Spotlight />
         </div>
         <Collection pick={pick} />
         <div className={s.order}>
