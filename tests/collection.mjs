@@ -57,6 +57,12 @@ try {
     await page.getByText(story.headline).waitFor();
     for (let i = 0; i < 3; i++) {
       await page.getByText(story.notes[i].split("|")[1]).waitFor();
+      if (item.slug === "piringan") {
+        await page.waitForFunction((src) => {
+          const audio = document.querySelector("audio");
+          return !audio.paused && audio.currentTime > 0 && audio.currentSrc.endsWith(src);
+        }, j.tunes[(story.score + i) % 3][1]);
+      }
       await page.getByText(i === 2 ? j.play : j.next, { exact: true }).click();
     }
     await page.getByText(item.action).waitFor();

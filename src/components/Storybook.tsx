@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -75,11 +76,13 @@ export default function Storybook({ item }: { item: Special }) {
     const el = audio.current;
     if (!el) return;
     if (id !== track) {
-      setTrack(id);
-      el.src = j.tunes[id][1];
+      // Commit the new source before play() so a later React update cannot cancel playback.
+      flushSync(() => setTrack(id));
     }
     el.volume = 0.44;
-    el.play().catch(() => fail(true));
+    el.play().catch((err) => {
+      if (err.name !== "AbortError") fail(true);
+    });
   }
   function go(to: number) {
     if (to === 1 && !page && !touched.current) music(track);
